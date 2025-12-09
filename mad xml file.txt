@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?> 
+<LinearLayout 
+xmlns:android="http://schemas.android.com/apk/res/android" 
+xmlns:app="http://schemas.android.com/apk/res-auto" 
+xmlns:tools="http://schemas.android.com/tools" 
+android:id="@+id/main" 
+android:layout_width="match_parent" 
+android:layout_height="match_parent" 
+android:orientation="vertical" 
+android:padding="24dp" 
+android:gravity="center_horizontal" 
+android:background="#FFF9FB" 
+tools:context=".MainActivity"> 
+<TextView 
+android:text="Feedback Form" 
+android:textSize="26sp" 
+android:textStyle="bold" 
+        android:textColor="#333333" 
+        android:layout_marginBottom="30dp" 
+        android:layout_width="wrap_content" 
+        android:layout_height="wrap_content" /> 
+ 
+    <EditText 
+        android:id="@+id/nameEditText" 
+        android:hint="Your Name" 
+        android:inputType="textPersonName" 
+        android:layout_width="match_parent" 
+        android:layout_height="wrap_content" 
+        android:padding="12dp" 
+        android:background="@android:drawable/edit_text" /> 
+ 
+    <EditText 
+        android:id="@+id/emailEditText" 
+        android:hint="Your Email" 
+        android:inputType="textEmailAddress" 
+        android:layout_marginTop="16dp" 
+        android:layout_width="match_parent" 
+        android:layout_height="wrap_content" 
+        android:padding="12dp" 
+        android:background="@android:drawable/edit_text" /> 
+ 
+     
+    <TextView 
+        android:text="Rate your experience:" 
+        android:textSize="16sp" 
+        android:textColor="#555555" 
+        android:layout_marginTop="20dp" 
+        android:layout_width="wrap_content" 
+        android:layout_height="wrap_content" /> 
+ 
+    <RatingBar 
+        android:id="@+id/ratingBar" 
+        android:layout_width="wrap_content" 
+        android:layout_height="wrap_content" 
+        android:numStars="5" 
+        android:stepSize="1" 
+        android:rating="0" 
+        android:isIndicator="false" 
+        android:focusable="true" 
+        android:focusableInTouchMode="true" 
+        android:layout_marginTop="8dp" 
+        android:layout_gravity="center" 
+        style="?android:attr/ratingBarStyle" /> 
+ 
+    <EditText 
+        android:id="@+id/feedbackEditText" 
+        android:hint="Share your review..." 
+        android:inputType="textMultiLine" 
+android:gravity="top" 
+android:minLines="4" 
+android:layout_marginTop="16dp" 
+android:layout_width="match_parent" 
+android:layout_height="wrap_content" 
+android:padding="12dp" 
+android:background="@android:drawable/edit_text" /> 
+<Button 
+android:id="@+id/submitButton" 
+android:text="Submit Feedback" 
+android:backgroundTint="#4CAF50" 
+android:textColor="#FFFFFF" 
+android:layout_marginTop="24dp" 
+android:padding="12dp" 
+android:layout_width="match_parent" 
+android:layout_height="wrap_content" /> 
+</LinearLayout>

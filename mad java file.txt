@@ -1,0 +1,55 @@
+package com.example.onlinefeedbackform; 
+import android.os.Bundle; 
+import android.widget.Button; 
+import android.widget.EditText; 
+import android.widget.Toast; 
+import android.widget.RatingBar; 
+import androidx.activity.EdgeToEdge; 
+import androidx.appcompat.app.AlertDialog; 
+import androidx.appcompat.app.AppCompatActivity; 
+import androidx.core.graphics.Insets; 
+import androidx.core.view.ViewCompat; 
+import androidx.core.view.WindowInsetsCompat; 
+public class MainActivity extends AppCompatActivity { 
+EditText nameEditText, emailEditText, feedbackEditText; 
+Button submitButton; 
+RatingBar ratingBar; 
+@Override 
+protected void onCreate(Bundle savedInstanceState) { 
+super.onCreate(savedInstanceState); 
+EdgeToEdge.enable(this); 
+setContentView(R.layout.activity_main); 
+nameEditText = findViewById(R.id.nameEditText); 
+emailEditText = findViewById(R.id.emailEditText); 
+feedbackEditText = findViewById(R.id.feedbackEditText); 
+ratingBar = findViewById(R.id.ratingBar); 
+submitButton = findViewById(R.id.submitButton); 
+submitButton.setOnClickListener(v -> { 
+String name = nameEditText.getText().toString().trim(); 
+String email = emailEditText.getText().toString().trim(); 
+String feedback = feedbackEditText.getText().toString().trim(); 
+float rating = ratingBar.getRating(); 
+if (name.isEmpty() || email.isEmpty() || feedback.isEmpty() || rating == 0) { 
+Toast.makeText(MainActivity.this, "Please fill all fields and give a rating", 
+Toast.LENGTH_SHORT).show(); 
+} else { 
+showThankYouDialog(rating); 
+clearFields(); 
+} 
+}); 
+} 
+private void showThankYouDialog(float rating) { 
+AlertDialog.Builder builder = new AlertDialog.Builder(this); 
+builder.setTitle("Thank You!"); 
+builder.setMessage("Your feedback was recorded successfully.\nRating: " + rating + 
+" ⭐"); 
+builder.setPositiveButton("OK", (dialog, which) -> dialog.dismiss()); 
+builder.show(); 
+} 
+private void clearFields() { 
+nameEditText.setText(""); 
+emailEditText.setText(""); 
+feedbackEditText.setText(""); 
+ratingBar.setRating(0); 
+} 
+}
